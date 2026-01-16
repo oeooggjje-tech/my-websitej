@@ -1,0 +1,503 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embryology Complete Bank (120Q)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        .english-text { font-family: 'Inter', sans-serif; direction: ltr; }
+        
+        .page { display: none; opacity: 0; transition: opacity 0.4s ease-in-out; }
+        .page.active { display: block; opacity: 1; }
+        .fade-in { animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(20px) scale(0.98); } 
+            to { opacity: 1; transform: translateY(0) scale(1); } 
+        }
+        
+        /* Checkbox Style for skipped lectures */
+        .lecture-checkbox:checked + div {
+            background-color: #e11d48; 
+            color: white;
+            border-color: #e11d48;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px -2px rgba(225, 29, 72, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-rose-50 text-slate-800 min-h-screen selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- ================= PAGE 1: SETUP ================= -->
+    <div id="page-1" class="page active min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg p-8 rounded-[2.5rem] shadow-2xl border-2 border-white fade-in relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-rose-400 via-pink-500 to-rose-400"></div>
+            
+            <div class="text-center mb-8">
+                <div class="bg-rose-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-5 text-rose-600 shadow-inner">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M14.5 9a2.5 2.5 0 0 0-5 0v3a2.5 2.5 0 0 0 5 0 0.5.5 0 0 1 .5-.5 1 1 0 0 1 1 1 0.5.5 0 0 1-1 1v1a1.5 1.5 0 0 0 3 0v-4a4 4 0 0 0-4-4Z"/></svg>
+                </div>
+                <h1 class="text-3xl font-black text-slate-800 mb-2">Embryology Bank</h1>
+                <p class="text-rose-500 font-bold text-lg">الشامل (120 سؤال)</p>
+            </div>
+
+            <form onsubmit="goToPage2(event)" class="space-y-8">
+                
+                <div class="bg-slate-50 p-6 rounded-3xl border border-slate-100">
+                    <label class="block text-base font-bold text-slate-700 mb-4 flex justify-between items-center">
+                        <span>حدد المحاضرات اللي <span class="text-rose-600 underline decoration-wavy">تركتها</span>:</span>
+                        <span class="text-xs bg-rose-100 text-rose-700 px-3 py-1 rounded-full font-bold">Total: 9</span>
+                    </label>
+                    
+                    <div class="grid grid-cols-3 gap-3 mb-4" dir="ltr">
+                        <script>
+                            for(let i=1; i<=9; i++){
+                                document.write(`
+                                    <label class="cursor-pointer group">
+                                        <input type="checkbox" class="lecture-checkbox hidden" value="${i}" onchange="updateReadCount()">
+                                        <div class="h-12 rounded-2xl border-2 border-slate-200 bg-white flex items-center justify-center font-bold text-slate-400 transition-all group-hover:border-rose-300">
+                                            Lec ${i}
+                                        </div>
+                                    </label>
+                                `);
+                            }
+                        </script>
+                    </div>
+                    <div class="text-center text-sm font-medium text-slate-600">
+                        أنت قاري حالياً: <span id="read-count-display" class="text-rose-600 font-bold text-lg">9</span> محاضرات
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-base font-bold text-slate-700 mb-3">شكد تتوقع تجيب من 30؟</label>
+                    <div class="relative group">
+                        <input type="number" id="expectation-input" required min="0" max="30" step="0.5" class="w-full px-6 py-4 rounded-2xl border-2 border-slate-200 bg-slate-50 focus:bg-white focus:border-rose-500 focus:ring-4 focus:ring-rose-100 outline-none transition-all font-bold text-xl text-left pl-14 shadow-sm" placeholder="0">
+                        <span class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-lg group-focus-within:text-rose-500">/30</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-slate-900 hover:bg-rose-600 text-white font-bold text-xl py-5 rounded-2xl transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 flex items-center justify-center gap-3 group">
+                    <span>ابــدأ الامتـحـان</span>
+                    <svg class="group-hover:-translate-x-1 transition-transform rotate-180" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 2: EXAM FLOW ================= -->
+    <div id="page-2" class="page">
+        <header class="bg-white/80 backdrop-blur-md border-b border-rose-100 sticky top-0 z-50 shadow-sm transition-all duration-300" id="main-header">
+            <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center" dir="ltr">
+                <div class="flex flex-col">
+                    <h2 class="text-sm font-bold text-slate-800 english-text">Embryology Final</h2>
+                    <span class="text-[10px] text-rose-500 font-bold uppercase tracking-wider">120 Questions</span>
+                </div>
+                <div class="text-right">
+                    <div id="progress-text" class="text-rose-600 font-black text-lg english-text">0/120</div>
+                </div>
+            </div>
+            <div class="h-1.5 w-full bg-slate-100">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-rose-500 to-pink-600 w-0 transition-all duration-300 rounded-r-full"></div>
+            </div>
+        </header>
+
+        <div class="max-w-7xl mx-auto p-4 pb-32" dir="ltr">
+            <div id="questions-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-4">
+                <!-- Questions injected by JS -->
+            </div>
+        </div>
+
+        <div class="fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur border-t border-rose-100 p-4 z-40 shadow-[0_-8px_30px_rgba(0,0,0,0.05)]">
+            <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+                <span class="text-xs text-slate-400 font-bold hidden sm:block text-right">الدرجة النهائية من 30 (كل سؤال = 0.25)</span>
+                <button onclick="submitExam()" class="w-full sm:w-auto bg-slate-900 hover:bg-rose-600 text-white font-bold py-3.5 px-10 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 group ml-auto">
+                    <svg class="group-hover:scale-110 transition-transform" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 13-13"/></svg>
+                    <span>تسليم الإجابة</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 3: RESULTS ================= -->
+    <div id="page-3" class="page min-h-screen bg-slate-50 p-4">
+        <div class="max-w-5xl mx-auto space-y-6 pb-12">
+            
+            <div class="bg-slate-900 text-white rounded-[3rem] p-10 text-center relative overflow-hidden shadow-2xl fade-in border-4 border-white">
+                <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-rose-500/20 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/4"></div>
+                <div class="absolute bottom-0 left-0 w-80 h-80 bg-pink-600/20 rounded-full blur-[80px] translate-y-1/3 -translate-x-1/4"></div>
+                
+                <h2 class="text-sm font-bold text-rose-300 mb-6 uppercase tracking-[0.2em] relative z-10 english-text">Final Result Report</h2>
+                
+                <div class="relative z-10 flex justify-center items-end gap-2 mb-6" dir="ltr">
+                    <span id="final-score-display" class="text-7xl sm:text-9xl font-black text-white leading-none tracking-tighter drop-shadow-xl english-text">0</span>
+                    <span class="text-3xl font-bold text-slate-500 mb-4 english-text">/30</span>
+                </div>
+                
+                <div id="grade-badge" class="relative z-10 inline-block px-8 py-3 rounded-full bg-white/10 backdrop-blur-md text-white text-xl font-bold border border-white/20 mb-10 shadow-lg english-text">
+                    Processing...
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 border-t border-slate-700/50 pt-8 relative z-10">
+                    <div class="p-5 rounded-3xl bg-white/5 border border-white/5 backdrop-blur-sm hover:bg-white/10 transition-colors">
+                        <span class="block text-xs text-slate-400 font-bold mb-2 uppercase tracking-wider">Your Expectation</span>
+                        <div class="flex justify-center items-baseline gap-1" dir="ltr">
+                            <span id="expected-display" class="text-3xl font-black text-white english-text">0</span>
+                            <span class="text-sm text-slate-500">/30</span>
+                        </div>
+                    </div>
+                    <div class="p-5 rounded-3xl bg-white/5 border border-white/5 backdrop-blur-sm hover:bg-white/10 transition-colors">
+                        <span class="block text-xs text-slate-400 font-bold mb-2 uppercase tracking-wider">Lectures Read</span>
+                        <div class="flex justify-center items-baseline gap-1" dir="ltr">
+                            <span id="lectures-display" class="text-3xl font-black text-white english-text">0</span>
+                            <span class="text-sm text-slate-500">/9</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="analysis-card" class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-200 text-center fade-in" style="animation-delay: 0.1s">
+                <!-- Injected via JS -->
+            </div>
+
+            <div class="flex items-center justify-between pt-6 px-4">
+                <h3 class="font-bold text-slate-800 text-xl english-text">Answers Breakdown (120 Q)</h3>
+                <button onclick="restartExam()" class="text-sm font-bold text-rose-600 hover:text-rose-700 bg-rose-50 px-5 py-2.5 rounded-xl transition-colors">إعادة الامتحان</button>
+            </div>
+
+            <div id="results-list" class="space-y-4" dir="ltr">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. THE COMPLETE 120 QUESTIONS BANK ---
+        const questions = [
+            { id: 1, question: "The development of a human being begins with:", options: ["Ovulation.", "Fertilization.", "Cleavage.", "Implantation.", "Birth."], correctIndex: 1 },
+            { id: 2, question: "The TRUE sequence of embryo during intrauterine development is:", options: ["Zygote, fetal then embryonic stages.", "Fetal, zygote then embryonic stages.", "Embryonic, zygote then fetal stages.", "Fetal, embryonic then zygote stages.", "Zygote, embryonic then fetal stages."], correctIndex: 4 },
+            { id: 3, question: "The gamete cells are:", options: ["Non reproductive cells.", "Diploid chromosomes.", "Present in different body systems.", "Containing homologous chromosomes.", "Divided by meiosis."], correctIndex: 4 },
+            { id: 4, question: "In the 1st meiotic division, all are true EXCEPT:", options: ["There is a proliferation of cells.", "There is a replication of DNA.", "There is crossing over of chromatid segments.", "There is pairing of homologous chromosomes.", "It results in two haploid cells."], correctIndex: 0 },
+            { id: 5, question: "Regarding spermatogenesis in male:", options: ["The differentiation of primordial germ cells after their arrival to gonads begins in the intrauterine life.", "The differentiation of primordial germ cells after their arrival to gonads begins at puberty.", "The differentiation of primordial germ cells begins at embryonic period.", "It is under the effect of Progesterone.", "It results in 2 sperms only."], correctIndex: 1 },
+            { id: 6, question: "The spermatogenesis is under the effect of:", options: ["FSH and LH hormones.", "Estrogen hormone.", "Progesterone hormone.", "Growth hormone.", "ACTH."], correctIndex: 0 },
+            { id: 7, question: "1ry spermatocyte, choose the FALSE answer:", options: ["suffers from rapid replication of DNA.", "suffers from short prophase.", "suffers from mitosis.", "It is the largest cell.", "It contains 46 chromosomes."], correctIndex: 1 },
+            { id: 8, question: "The result of spermatogenesis is:", options: ["4 spermatids each with 23 double chromosomes.", "4 spermatids each with 46 single chromosomes.", "4 spermatozoa each with 23 single chromosomes.", "4 spermatids each with 23 single chromosomes.", "2 spermatids."], correctIndex: 3 },
+            { id: 9, question: "Regarding Sperms, choose the FALSE answer:", options: ["Are found in the lumen of seminiferous tubules.", "May be dwarf or giant (abnormal forms).", "Papanicolaou stain is used for seminal fluid analysis.", "Usually are immotile cells.", "are diploid cells."], correctIndex: 4 },
+            { id: 10, question: "Spermiogenesis means:", options: ["Maturation of spermatocyte.", "Mutation of spermatocyte.", "Maturation of sperm.", "Morphological changes of spermatid to sperm.", "Morphological changes of 1ry spermatocyte to 2ry spermatocyte."], correctIndex: 3 },
+            { id: 11, question: "Regarding Spermatids, choose the FALSE answer:", options: ["are formed prior to spermatozoa.", "suffer from differentiation.", "are rounded haploid cell.", "suffers from changes for 10 days duration.", "Contain 23 chromosomes."], correctIndex: 3 },
+            { id: 12, question: "Klinefelter syndrome 47 XXY results from:", options: ["TORCHES infection during pregnancy.", "Radiation exposure in first trimester.", "Structural chromosomal abnormalities.", "Numerical chromosomal abnormalities.", "Drugs ingestion during pregnancy."], correctIndex: 3 },
+            { id: 13, question: "Trisomy 21 (Down syndrome) results from:", options: ["Numerical chromosomal abnormalities.", "Structural chromosomal abnormalities.", "TORCHES infection during pregnancy.", "Radiation exposure.", "Drugs ingestion."], correctIndex: 0 },
+            { id: 14, question: "A 16 years old girl with absent menses, webbed neck, short stature, karyotype 45, XO. Diagnosis?", options: ["Turner syndrome.", "Klinefelter syndrome.", "Down syndrome.", "Triple X syndrome.", "Fragile X syndrome."], correctIndex: 0 },
+            { id: 15, question: "The primary oocyte is arrested in prophase of 1st meiotic division which is finished at:", options: ["Intrauterine life.", "Time of birth.", "Time of puberty (just before ovulation).", "Time of ovulation.", "Time of fertilization."], correctIndex: 2 },
+            { id: 16, question: "When does the secondary oocyte finish the second meiotic division?", options: ["Before birth.", "At birth.", "At puberty.", "At ovulation.", "At time of fertilization."], correctIndex: 4 },
+            { id: 17, question: "The 2nd meiotic division is completed if the oocyte is:", options: ["Degenerated.", "Enlarged.", "Divided.", "Multiplied.", "Fertilized."], correctIndex: 4 },
+            { id: 18, question: "Which of the following statements about oogenesis is CORRECT?", options: ["It is completed before birth.", "It results in three ova with one polar body.", "It gives rise to one ovum with diploid number of chromosomes.", "It results in one mature ovum and 3 polar bodies.", "It happens entirely in the uterus."], correctIndex: 3 },
+            { id: 19, question: "During each ovarian cycle, only one follicle reaches full maturity while others will degenerate and become:", options: ["Primary follicles.", "Secondary follicles.", "Tertiary follicles.", "Mature follicles.", "Atretic follicles."], correctIndex: 4 },
+            { id: 20, question: "The primary oocyte that is surrounded by a single layer of flat follicular cells is named as:", options: ["Primordial follicle.", "Primary follicle.", "Secondary follicle.", "Tertiary follicle.", "Mature follicle."], correctIndex: 0 },
+            { id: 21, question: "In the secondary follicle, the stratified follicular epithelium is called:", options: ["Corona radiata.", "Zona pellucida.", "Granulosa cells.", "Cumulus oophorous.", "Theca interna."], correctIndex: 2 },
+            { id: 22, question: "Zona pellucida is a layer of:", options: ["Protein material.", "Lipid material.", "Glycoproteins (Mucopolysaccharides).", "Amino acid material.", "Protein and lipid materials."], correctIndex: 2 },
+            { id: 23, question: "Theca interna is characterized by prominent:", options: ["Smooth endoplasmic reticulum (SER).", "Rough endoplasmic reticulum.", "Golgi apparatus.", "Mitochondria.", "Lysosomes."], correctIndex: 0 },
+            { id: 24, question: "Which of the following forms the capsule surrounding the mature follicle?", options: ["Zona granulosa.", "Cumulus oophorous.", "Corona radiata.", "Theca interna.", "Theca externa."], correctIndex: 4 },
+            { id: 25, question: "Antrum is formed due to:", options: ["Fluid filled spaces between the theca interna.", "Fluid filled spaces between the granulosa cells.", "Fluid filled spaces between the corona radiata.", "Fluid filled spaces between the zona pellucida.", "Degeneration of oocyte."], correctIndex: 1 },
+            { id: 26, question: "Tertiary follicle is also called:", options: ["Primordial germ cell.", "Primary germ cell.", "Vesicular follicle.", "Mature follicle.", "Degenerated follicle."], correctIndex: 2 },
+            { id: 27, question: "Groups of follicular cells that immediately surrounded the oocyte (inside the antrum) are called:", options: ["Cumulus oophorus.", "Theca externa.", "Zona pellucida.", "Granulosa cells.", "Theca interna."], correctIndex: 0 },
+            { id: 28, question: "Which of the following secretes estrogen?", options: ["Zona granulosa.", "Cumulus oophorus.", "Corona radiata.", "Theca interna.", "Theca externa."], correctIndex: 3 },
+            { id: 29, question: "Menstrual phase of menstrual cycle lasts for............on average.", options: ["3-5 days.", "1-2 days.", "6-8 days.", "10-14 days.", "1-28 days."], correctIndex: 0 },
+            { id: 30, question: "The proliferative phase of endometrium occurs due to secretion of:", options: ["FSH.", "LH.", "Progesterone.", "Estrogen.", "Prolactin."], correctIndex: 3 },
+            { id: 31, question: "The estrogen phase (Proliferative) of menstrual cycle:", options: ["Induces rebuilding of the endometrium.", "Induces hyperplasia of the endometrium.", "Induces hypertrophy of the endometrium.", "Induces degeneration of the endometrium.", "Induces secretory changes."], correctIndex: 0 },
+            { id: 32, question: "Which pituitary hormone is most active (initiates growth) during the follicular phase of the ovarian cycle?", options: ["LH.", "FSH.", "TSH.", "ACTH.", "Oxytocin."], correctIndex: 1 },
+            { id: 33, question: "The secretory phase of the uterus coincides with the....... of ovary.", options: ["Follicular phase.", "Ovulatory phase.", "Luteal phase.", "Menstrual phase.", "Proliferative phase."], correctIndex: 2 },
+            { id: 34, question: "Secretory phase of menstrual cycle is mainly under the effect of:", options: ["Estrogen.", "Progesterone.", "Prolactin.", "FSH.", "LH."], correctIndex: 1 },
+            { id: 35, question: "The primary reason for the maximum thickness of the endometrium during the secretory phase is:", options: ["Accumulation of secretion and stromal edema.", "Mitosis of cells.", "Lying down of smooth muscle.", "Degeneration of cells.", "Atrophy of glands."], correctIndex: 0 },
+            { id: 36, question: "At ovulation, all are true EXCEPT:", options: ["The oocyte with its 1st polar body is enclosed by the zona pellucida.", "There is a completion of the 1st stage of meiosis.", "The ovarian surface remains intact.", "The mature ova can be detected by ultrasound examination.", "There is a surge of LH hormone."], correctIndex: 2 },
+            { id: 37, question: "Which pituitary hormone is most active (surge) for ovulation?", options: ["LH.", "FSH.", "TSH.", "ACTH.", "Progesterone."], correctIndex: 0 },
+            { id: 38, question: "Corpus luteum, all are true EXCEPT:", options: ["is formed beyond (after) the ovulation.", "is lodged within the cortical zone of ovary.", "Has hypertrophied granulosa cells.", "Has hypertrophied light stained theca lutein cells.", "It secretes Progesterone."], correctIndex: 3 },
+            { id: 39, question: "The wall of corpus luteum consists of:", options: ["Granulosa lutein cells only.", "Theca lutein cells only.", "60% of granulosa lutein cells and 40% theca lutein cells.", "80% granulosa lutein cells, and the remaining are theca lutein cells.", "80% theca lutein cells, and the remaining are granulosa lutein cells."], correctIndex: 3 },
+            { id: 40, question: "Granulosa lutein cells secrete mainly:", options: ["Estrogen.", "Progesterone.", "FSH.", "LH.", "Prolactin."], correctIndex: 1 },
+            { id: 41, question: "If pregnancy doesn't occur, the cells of corpus luteum start to:", options: ["Group.", "Multiply.", "Degenerate.", "Increase in size.", "Divide."], correctIndex: 2 },
+            { id: 42, question: "Corpus luteum is programmed to act for.......days after its formation (if no pregnancy).", options: ["10-20 days.", "9-14 days.", "12-14 days.", "12-15 days.", "12-20 days."], correctIndex: 1 },
+            { id: 43, question: "The period of conditioning of sperm in the female reproductive system to prepare for fertilization is:", options: ["Chromosomal change.", "Morphological change.", "Cortical reaction.", "Capacitation.", "Zonal reaction."], correctIndex: 3 },
+            { id: 44, question: "The hydrolytic enzymes (acrosin & trypsin-like) secreted by acrosome of sperm help in penetrating:", options: ["Follicular cells.", "Theca cells.", "Corona radiata cells.", "Zona pellucida.", "Cell membrane of oocyte."], correctIndex: 3 },
+            { id: 45, question: "Regarding fertilization, all are true EXCEPT:", options: ["Capacitation is mandatory for fertilization.", "Ca++ plays a fundamental role prior to it.", "Cell membrane of oocyte is left outside.", "HCO3- is crucial prior to it.", "It occurs in the ampulla of the uterine tube."], correctIndex: 2 },
+            { id: 46, question: "Process initiated during fertilization by the release of cortical granules from the egg which prevent polyspermy is called:", options: ["Capacitation.", "Cortical reaction (Zona reaction).", "Acrosomal reaction.", "Cleavage.", "Gastrulation."], correctIndex: 1 },
+            { id: 47, question: "The term polyspermy means:", options: ["Penetration of one sperm to more than one oocyte.", "Penetration of more than one sperm to one oocyte.", "Many sperms in the fluid.", "Failure of fertilization.", "Multiple ovulation."], correctIndex: 1 },
+            { id: 48, question: "The main results of fertilization include all EXCEPT:", options: ["Restoration of diploid number of chromosomes.", "Determination of the sex of the embryo.", "Initiation of cleavage.", "Formation of the morula directly.", "Variation of human species."], correctIndex: 3 },
+            { id: 49, question: "The alternative name for the process of cleavage is:", options: ["Sequestration.", "Determination.", "Segmentation.", "Alternation.", "Substitution."], correctIndex: 2 },
+            { id: 50, question: "Ideally, the fertilized egg reaches the uterine cavity at which stage?", options: ["Two-cell stage.", "Four-cell stage.", "Late Morula (about 32-cell stage).", "Early Blastocyst stage.", "Late blastocyst stage."], correctIndex: 2 },
+            { id: 51, question: "The morula contains:", options: ["2-4 cells.", "4-8 cells.", "16-32 cells.", "60-100 cells.", "5-10 cells."], correctIndex: 2 },
+            { id: 52, question: "Cleavage, all are true EXCEPT:", options: ["It is a series of mitotic divisions.", "There is an increase in the number of cells.", "There is about 3-4 divisions to reach morula.", "Zygote resembles a mulberry (Morula).", "It is a series of meiotic divisions."], correctIndex: 4 },
+            { id: 53, question: "In the blastocyst, the inner cell mass is called:", options: ["Trophoblast.", "Embryoblast.", "Blastocele.", "Epiblast.", "Hypoblast."], correctIndex: 1 },
+            { id: 54, question: "The normal site of blastocyst implantation is:", options: ["Oviduct (Ampulla).", "Surface of ovary.", "Fundus of uterus.", "Anterior or posterior wall of uterine body.", "Cervix of uterus."], correctIndex: 3 },
+            { id: 55, question: "How soon after fertilization does implantation start?", options: ["By 12 hours.", "By 30 hours.", "Day 3.", "Day 6.", "Day 14."], correctIndex: 3 },
+            { id: 56, question: "What structure must degenerate so that implantation can occur?", options: ["Syncytiotrophoblast.", "Functional layer of the endometrium.", "Basal layer of the endometrium.", "Cytotrophoblast.", "Zona Pellucida."], correctIndex: 4 },
+            { id: 57, question: "Ectopic pregnancy occurs in all the followings EXCEPT:", options: ["Ampulla of uterine tube (Tubal).", "Ovary (Ovarian).", "Peritoneal covering of the intestinal tract (Abdominal).", "Posterior wall of the uterus (Normal).", "Cervix (Cervical)."], correctIndex: 3 },
+            { id: 58, question: "The clinical case in which the trophoblast develops and forms the placenta while there is no embryoblast (grape-like vesicles) is:", options: ["Ovarian pregnancy.", "Intestinal pregnancy.", "Hydatidiform mole (molar pregnancy).", "Tubal pregnancy.", "In vitro fertilization."], correctIndex: 2 },
+            { id: 59, question: "The second week of development is referred to as the \"Week of Twos\" because:", options: ["The embryoblast divides into two layers.", "Two cavities form (amniotic & yolk sac).", "The trophoblast organizes into two layers.", "Extraembryonic mesoderm splits into two layers.", "All of the above."], correctIndex: 4 },
+            { id: 60, question: "During the 2nd week of development, the embryoblast is differentiated into:", options: ["Hypoblast only.", "Epiblast only.", "Hypoblast and epiblast.", "Syncytiotrophoblast only.", "Cytotrophoblast and Syncytiotrophoblast."], correctIndex: 2 },
+            { id: 61, question: "In the 8th day of development, the trophoblast differentiates into 2 layers:", options: ["Epiblast and hypoblast.", "Cytotrophoblast and syncytiotrophoblast.", "Hypoblast and syncytiotrophoblast.", "Epiblast and cytotrophoblast.", "hypoblast and cytotrophoblast."], correctIndex: 1 },
+            { id: 62, question: "In the 8th day of development, a small cavity appears in the epiblast that enlarged to become:", options: ["Chorionic cavity.", "Cytotrophoblast.", "Syncytipotrophoblast.", "Amniotic cavity.", "Yolk sac cavity."], correctIndex: 3 },
+            { id: 63, question: "The lacunar stage occurs at:", options: ["6th day of development.", "9th day of development.", "11th to 12th days of development.", "13th day of development.", "14th day."], correctIndex: 1 },
+            { id: 64, question: "Which of the following develops from the multi-nucleated syncytium and serves as the beginnings of gas exchange?", options: ["Bilaminar disk.", "Cytotrophoblast.", "Amniotic cavity.", "Lacunae.", "Heuser's membrane."], correctIndex: 3 },
+            { id: 65, question: "At day 9, a thin membrane formed from hypoblast lines the inner surface of cytotrophoblast called:", options: ["Heuser's (exocoelomic) membrane.", "Amniotic membrane.", "Chorionic membrane.", "Oropharyngeal membrane.", "Cloacal membrane."], correctIndex: 0 },
+            { id: 66, question: "The uteroplacental circulation first develops (established) on the ........day of development.", options: ["5th.", "6th.", "8th.", "11th-12th.", "13th."], correctIndex: 3 },
+            { id: 67, question: "During the second week, the extraembryonic mesoderm splits into two layers leaving a cavity called:", options: ["Amniotic cavity.", "Definitive yolk sac.", "Extraembryonic coelom (Chorionic cavity).", "Primitive yolk sac.", "Blastocyst cavity."], correctIndex: 2 },
+            { id: 68, question: "At 13th day of development, all are true EXCEPT:", options: ["It is the time of formation of the primary villi.", "There is hypoblastic cells proliferation (Secondary yolk sac).", "There is cytotrophoblastic cells invasion into syncytium.", "There is an inevitable bleeding (implantation bleeding).", "The neural tube is formed."], correctIndex: 4 },
+            { id: 69, question: "During 13th day, the original exocoelomic cavity (primitive yolk sac) degenerates and is represented by small cyst called:", options: ["Chorionic cyst.", "Exocoelomic cyst.", "Definitive yolk sac.", "Allantois.", "Amniotic cyst."], correctIndex: 1 },
+            { id: 70, question: "Regarding the Connecting Stalk, which statement is correct?", options: ["It connects the yolk sac to the amnion.", "It contains the vitelline duct.", "It traverses the chorionic cavity to connect the embryo to the trophoblast.", "It disappears after the 4th week.", "It is formed by endoderm."], correctIndex: 2 },
+            { id: 71, question: "The most characteristic event occurring during the third week of gestation is:", options: ["Implantation.", "Cleavage.", "Gastrulation.", "Neurulation.", "Placentation."], correctIndex: 2 },
+            { id: 72, question: "Regarding Gastrulation, all are true EXCEPT:", options: ["It begins with the formation of the primitive streak.", "It establishes the three germ layers.", "It occurs at the caudal end of the embryo.", "It occurs at day 21 of gestation.", "It involves migration of epiblast cells."], correctIndex: 3 },
+            { id: 73, question: "The Primitive Streak appears on the surface of the epiblast at the:", options: ["Cephalic (Cranial) end.", "Caudal end of the embryonic disc.", "Center of the embryonic disc.", "Lateral margin.", "Ventral surface."], correctIndex: 1 },
+            { id: 74, question: "Which of the following cells give rise to ALL three germ layers?", options: ["Hypoblast.", "Epiblast.", "Cytotrophoblast.", "Amnioblast.", "Yolk sac endoderm."], correctIndex: 1 },
+            { id: 75, question: "Regarding the formation of the Notochord, all are true EXCEPT:", options: ["The prochordal plate is the station to form the notochordal process.", "The notochordal process blends with the ectoderm.", "The neurenteric canal is formed at this stage.", "The definitive notochord is a compact cord of cells.", "It extends cranially from the primitive node."], correctIndex: 1 },
+            { id: 76, question: "The Neurenteric canal temporarily connects:", options: ["Amniotic cavity and Yolk sac.", "Chorionic cavity and Amniotic cavity.", "Neural tube and Gut.", "Extraembryonic coelom and Yolk sac.", "Allantois and Hindgut."], correctIndex: 0 },
+            { id: 77, question: "Sacrococcygeal Teratoma arises from remnants of:", options: ["Notochord.", "Primitive Streak.", "Neural crest.", "Neurenteric canal.", "Cloacal membrane."], correctIndex: 1 },
+            { id: 78, question: "The primitive streak usually disappears by the:", options: ["End of 2nd week.", "End of 3rd week.", "End of 4th week.", "End of 8th week.", "It never disappears."], correctIndex: 2 },
+            { id: 79, question: "Caudal Dysgenesis (Sirenomelia) is caused by:", options: ["Insufficient mesoderm formation in the caudal region.", "Defect in the prechordal plate.", "Abnormal neural tube closure.", "Persistence of the primitive streak.", "Situs inversus."], correctIndex: 0 },
+            { id: 80, question: "Situs Inversus is associated with a defect in:", options: ["Cilia of the primitive node.", "Migration of neural crest cells.", "Formation of the notochord.", "Apoptosis of the webbing between fingers.", "Fusion of the neural folds."], correctIndex: 0 },
+            { id: 81, question: "Pharyngeal arches consist of a core of mesenchyme derived from:", options: ["Paraxial mesoderm only.", "Lateral plate mesoderm only.", "Neural crest cells only.", "Paraxial & Lateral plate mesoderm + Neural crest cells.", "Endoderm."], correctIndex: 3 },
+            { id: 82, question: "Regarding the First Pharyngeal Arch, the TRUE answer is:", options: ["Cartilaginous component has 3 portions.", "The ventral portion is the mandibular process which gives rise to the incus only.", "The maxillary process gives rise to the maxilla.", "The mandibular process gives rise to mandible by endochondral ossification.", "Its nerve is the Facial nerve."], correctIndex: 2 },
+            { id: 83, question: "The cartilage of the First Arch (Meckel's cartilage) gives rise to:", options: ["Stapes and Styloid process.", "Malleus and Incus.", "Hyoid bone.", "Thyroid cartilage.", "Cricoid cartilage."], correctIndex: 1 },
+            { id: 84, question: "Muscles of mastication are derived from:", options: ["First pharyngeal arch.", "Second pharyngeal arch.", "Third pharyngeal arch.", "Fourth pharyngeal arch.", "Sixth pharyngeal arch."], correctIndex: 0 },
+            { id: 85, question: "Reichert's cartilage (Second Arch) gives off:", options: ["Greater horn of hyoid bone and stapes.", "Styloid process of the temporal bone.", "Incus.", "Malleus.", "Thyroid cartilage."], correctIndex: 1 },
+            { id: 86, question: "Muscles of facial expression are derived from:", options: ["First pharyngeal arch.", "Second pharyngeal arch.", "Third pharyngeal arch.", "Fourth pharyngeal arch.", "Sixth pharyngeal arch."], correctIndex: 1 },
+            { id: 87, question: "The nerve of the Third Pharyngeal Arch is:", options: ["Optic.", "Facial.", "Glossopharyngeal (IX).", "Trigeminal.", "Vagus."], correctIndex: 2 },
+            { id: 88, question: "Hyoid bone is derived from:", options: ["1st and 2nd pharyngeal arches.", "2nd and 3rd pharyngeal arches.", "3rd and 4th pharyngeal arches.", "4th and 6th pharyngeal arches.", "1st and 3rd pharyngeal arches."], correctIndex: 1 },
+            { id: 89, question: "The Auditory tube (Eustachian) is derived from:", options: ["1st Pharyngeal pouch.", "2nd Pharyngeal pouch.", "3rd Pharyngeal pouch.", "4th Pharyngeal pouch.", "1st Pharyngeal cleft."], correctIndex: 0 },
+            { id: 90, question: "The Thymus is derived from:", options: ["1st Pouch.", "2nd Pouch.", "3rd Pharyngeal pouch.", "4th Pouch.", "3rd Cleft."], correctIndex: 2 },
+            { id: 91, question: "The Parafollicular C-cells of the thyroid are originated from:", options: ["1st Pharyngeal pouch.", "2nd Pharyngeal pouch.", "3rd Pharyngeal pouch.", "4th (and 5th) Pharyngeal pouch.", "Foramen cecum."], correctIndex: 3 },
+            { id: 92, question: "Branchial cyst is the remnant of:", options: ["The 1st cleft.", "The 2nd, 3rd, and 4th clefts (Cervical sinus).", "The 1st pouch.", "Thyroglossal duct.", "Thymus."], correctIndex: 1 },
+            { id: 93, question: "The anterior two-thirds of the tongue is developed from:", options: ["1st Pharyngeal arch.", "2nd Pharyngeal arch.", "3rd Pharyngeal arch.", "4th Pharyngeal arch.", "3rd and 4th arches."], correctIndex: 0 },
+            { id: 94, question: "A 3-year-old boy has a midline neck mass that moves with tongue protrusion. Diagnosis?", options: ["Branchial cyst.", "Thyroglossal cyst.", "Thymic cyst.", "Lipoma.", "Ectopic thyroid."], correctIndex: 1 },
+            { id: 95, question: "The Fetal Stage extends from:", options: ["The beginning of the 2nd week till birth.", "The beginning of the 9th week (3rd month) till birth.", "The beginning of the 3rd week to 8th week.", "The beginning of the 4th week till birth.", "The beginning of the 2nd month till birth."], correctIndex: 1 },
+            { id: 96, question: "Ideally, the duration of pregnancy is about ...... days from the fertilization:", options: ["280 days.", "266 days.", "290 days.", "250 days.", "300 days."], correctIndex: 1 },
+            { id: 97, question: "Rapid growth in LENGTH occurs mainly during:", options: ["1st, 2nd, 3rd months.", "3rd, 4th, 5th months.", "6th, 7th, 8th months.", "Last two months.", "2nd trimester only."], correctIndex: 1 },
+            { id: 98, question: "Dramatic increase in the WEIGHT of the fetus occurs mainly during:", options: ["Last 2.5 months (8th & 9th months).", "3rd and 4th months.", "5th and 6th months.", "First trimester.", "Throughout the fetal period equally."], correctIndex: 0 },
+            { id: 99, question: "The sex of the fetus can be determined externally by ultrasound by the:", options: ["8th week.", "10th week.", "12th week.", "16th week.", "20th week."], correctIndex: 2 },
+            { id: 100, question: "Movements of the fetus are first recognized by the mother (Quickening) during:", options: ["3rd month.", "4th month.", "5th month.", "6th month.", "7th month."], correctIndex: 2 },
+            { id: 101, question: "Lanugo hair appears covering the fetal body during:", options: ["3rd month.", "4th-5th months.", "7th month.", "9th month.", "At birth."], correctIndex: 1 },
+            { id: 102, question: "A female with LMP at 1/1/2024, the EDD is:", options: ["8/10/2024.", "8/8/2024.", "1/10/2024.", "8/10/2025.", "15/10/2024."], correctIndex: 0 },
+            { id: 103, question: "Low birth weight (LBW) is most commonly associated with maternal:", options: ["Mild exercise.", "Heavy smoking.", "Increased water intake.", "High protein diet.", "Vitamin C intake."], correctIndex: 1 },
+            { id: 104, question: "Rubella infection (German Measles) causes which triad of anomalies?", options: ["Cataracts, Deafness, Heart defects.", "Spina bifida, Anencephaly, Cleft lip.", "Renal agenesis, Oligohydramnios, Club foot.", "Hydrocephalus, Calcifications, Chorioretinitis.", "Limb defects only."], correctIndex: 0 },
+            { id: 105, question: "The Fetal Membranes include all the following EXCEPT:", options: ["Amnion.", "Chorion.", "Yolk sac.", "Allantois.", "Decidua."], correctIndex: 4 },
+            { id: 106, question: "The maternal part of the placenta is derived from:", options: ["Decidua capsularis.", "Decidua basalis.", "Decidua parietalis.", "Chorion frondosum.", "Chorion laeve."], correctIndex: 1 },
+            { id: 107, question: "The Chorion consists of:", options: ["Extraembryonic somatic mesoderm and trophoblast.", "Extraembryonic splanchnic mesoderm and trophoblast.", "Amniotic epithelium and mesoderm.", "Endoderm and mesoderm.", "Decidua basalis only."], correctIndex: 0 },
+            { id: 108, question: "The fetal part of the placenta is called:", options: ["Chorion laeve.", "Chorion frondosum.", "Decidua basalis.", "Decidua capsularis.", "Syncytium."], correctIndex: 1 },
+            { id: 109, question: "At 5th month, the placental barrier contains mainly:", options: ["Epithelial wall of fetal capillaries and Syncytium.", "Cytotrophoblast and Mesoderm.", "Mesodermal tissue core only.", "Cytotrophoblasts only.", "Decidua cells."], correctIndex: 0 },
+            { id: 110, question: "Placental Hormones include all the following EXCEPT:", options: ["Progesterone.", "Estrogen.", "Human Chorionic Gonadotropin (hCG).", "Human Placental Lactogen.", "Glucagon."], correctIndex: 4 },
+            { id: 111, question: "Premature detachment of the placenta from the uterus is named as:", options: ["Placenta previa.", "Placental abruption.", "Placenta accreta.", "Placenta percreta.", "Retained placenta."], correctIndex: 1 },
+            { id: 112, question: "The Amniotic fluid is produced by:", options: ["Amniotic cells.", "Infusion of fluid from maternal blood.", "Fetal urine.", "Pulmonary secretions.", "All of the above."], correctIndex: 4 },
+            { id: 113, question: "Polyhydramnios (>1500 ml) is usually associated with:", options: ["Oligohydramnios.", "Esophageal atresia.", "Renal agenesis.", "Maternal hypertension.", "Smoking."], correctIndex: 1 },
+            { id: 114, question: "Oligohydramnios (<400 ml) is usually associated with:", options: ["Esophageal atresia.", "Renal agenesis.", "Anencephaly.", "Maternal diabetes.", "Twin pregnancy."], correctIndex: 1 },
+            { id: 115, question: "The Umbilical Cord normally contains:", options: ["2 Arteries and 1 Vein.", "2 Veins and 1 Artery.", "2 Arteries and 2 Veins.", "1 Artery and 1 Vein.", "Vitelline duct only."], correctIndex: 0 },
+            { id: 116, question: "Meckel's Diverticulum is a remnant of:", options: ["Allantois.", "Yolk stalk (Vitelline duct).", "Urachus.", "Connecting stalk.", "Amnion."], correctIndex: 1 },
+            { id: 117, question: "Allantois remnants in the adult form the:", options: ["Median umbilical ligament (Urachus).", "Medial umbilical ligament.", "Ligamentum teres.", "Ligamentum venosum.", "Round ligament."], correctIndex: 0 },
+            { id: 118, question: "In Monozygotic twins, splitting at the Early Blastocyst stage results in:", options: ["2 Placentas, 2 Chorions, 2 Amnions.", "1 Placenta, 1 Chorion, 2 Amnions.", "1 Placenta, 1 Chorion, 1 Amnion.", "Conjoined twins.", "2 Placentas, 1 Chorion, 2 Amnions."], correctIndex: 1 },
+            { id: 119, question: "Regarding Velamentous insertion of the umbilical cord:", options: ["The cord inserts into the center of the placenta.", "The cord inserts into the chorioamniotic membranes.", "Wharton's jelly protection is present up to the placenta.", "It is the safest type of insertion.", "It never causes bleeding."], correctIndex: 1 },
+            { id: 120, question: "Placenta Previa is:", options: ["Premature separation of placenta.", "Placenta implantation in the lower uterine segment covering the cervix.", "Placenta adhering to myometrium.", "Placenta penetrating myometrium.", "Infection of placenta."], correctIndex: 1 },
+        ];
+
+        let state = {
+            readCount: 9,
+            expectation: 0,
+            answers: {},
+        };
+
+        // --- Functions ---
+        function updateReadCount() {
+            const checkboxes = document.querySelectorAll('.lecture-checkbox:checked');
+            const skippedCount = checkboxes.length;
+            const readCount = 9 - skippedCount;
+            document.getElementById('read-count-display').innerText = readCount;
+            state.readCount = readCount;
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const p = document.getElementById(pageId);
+            p.classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function goToPage2(e) {
+            e.preventDefault();
+            const exp = document.getElementById('expectation-input').value;
+            if (exp === '') return alert("يرجى كتابة الدرجة المتوقعة");
+            state.expectation = parseFloat(exp);
+            renderQuestions();
+            showPage('page-2');
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            // Using a DocumentFragment for better performance
+            const fragment = document.createDocumentFragment();
+            
+            questions.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-3xl shadow-sm border border-slate-100 p-5 hover:border-rose-300 hover:shadow-md transition-all english-text transform hover:-translate-y-0.5 duration-200";
+                card.id = `q-${q.id}`;
+                
+                card.innerHTML = `
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-xs font-black text-rose-400 mt-1 min-w-[32px] bg-rose-50 rounded-md py-0.5 px-1 text-center">#${index+1}</span>
+                        <h3 class="text-base font-bold text-slate-800 leading-snug">${q.question}</h3>
+                    </div>
+                    <div class="space-y-2">
+                        ${q.options.map((opt, optIdx) => `
+                            <button onclick="selectAnswer(${q.id}, ${optIdx})" class="q-btn-${q.id} w-full text-left p-3.5 rounded-2xl text-sm font-medium border border-slate-100 bg-slate-50 text-slate-600 hover:bg-white hover:border-rose-300 transition-all flex items-center gap-3 group active:scale-[0.99]" data-idx="${optIdx}">
+                                <div class="w-5 h-5 rounded-full border-2 border-slate-200 flex items-center justify-center flex-shrink-0 dot transition-colors group-hover:border-rose-400"></div>
+                                <span class="group-hover:text-slate-900 leading-snug">${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+                fragment.appendChild(card);
+            });
+            container.appendChild(fragment);
+        }
+
+        function selectAnswer(qId, optIdx) {
+            state.answers[qId] = optIdx;
+            
+            // Visual Update
+            const btns = document.querySelectorAll(`.q-btn-${qId}`);
+            btns.forEach(btn => {
+                const isSelected = parseInt(btn.dataset.idx) === optIdx;
+                const dot = btn.querySelector('.dot');
+                
+                if (isSelected) {
+                    btn.className = `q-btn-${qId} w-full text-left p-3.5 rounded-2xl text-sm font-bold border border-rose-500 bg-rose-500 text-white shadow-md shadow-rose-200 transition-all flex items-center gap-3 scale-[1.01]`;
+                    dot.className = "w-5 h-5 rounded-full border-2 border-white bg-transparent flex items-center justify-center flex-shrink-0 dot";
+                    dot.innerHTML = `<div class="w-2 h-2 rounded-full bg-white"></div>`;
+                } else {
+                    btn.className = `q-btn-${qId} w-full text-left p-3.5 rounded-2xl text-sm font-medium border border-slate-100 bg-slate-50 text-slate-600 hover:bg-white hover:border-rose-300 transition-all flex items-center gap-3 opacity-60 hover:opacity-100`;
+                    dot.className = "w-5 h-5 rounded-full border-2 border-slate-200 flex items-center justify-center flex-shrink-0 dot";
+                    dot.innerHTML = "";
+                }
+            });
+
+            // Update Progress
+            const total = questions.length;
+            const current = Object.keys(state.answers).length;
+            document.getElementById('progress-text').innerText = `${current}/${total}`;
+            document.getElementById('progress-bar').style.width = `${(current/total)*100}%`;
+        }
+
+        function submitExam() {
+            if (Object.keys(state.answers).length < questions.length) {
+                if(!confirm(`أنت جاوبت على ${Object.keys(state.answers).length} من 120. متأكد تريد تسلم؟`)) return;
+            }
+
+            // Calculate Score
+            let rawScore = 0;
+            questions.forEach(q => {
+                if (state.answers[q.id] === q.correctIndex) rawScore++;
+            });
+            
+            // Scale Score: (Correct Answers / Total Questions) * 30
+            // (X / 120) * 30 = X * 0.25
+            const scaledScore = (rawScore / 120) * 30;
+            
+            renderResults(scaledScore);
+            showPage('page-3');
+        }
+
+        function renderResults(score) {
+            // Fill Basic Info
+            const roundedScore = Math.round(score * 10) / 10;
+            document.getElementById('final-score-display').innerText = roundedScore;
+            document.getElementById('expected-display').innerText = state.expectation;
+            document.getElementById('lectures-display').innerText = state.readCount;
+            
+            // Status Badge
+            const badge = document.getElementById('grade-badge');
+            // Passing is 50% = 15 out of 30
+            if (score >= 15) {
+                badge.className = "relative z-10 inline-block px-10 py-3 rounded-full bg-emerald-500 text-white text-2xl font-black shadow-lg shadow-emerald-200 border-4 border-emerald-400 english-text tracking-wide";
+                badge.innerText = "PASSED 🎉";
+            } else {
+                badge.className = "relative z-10 inline-block px-10 py-3 rounded-full bg-rose-500 text-white text-2xl font-black shadow-lg shadow-rose-200 border-4 border-rose-400 english-text tracking-wide";
+                badge.innerText = "FAILED 💔";
+            }
+
+            // Comparison Message
+            const diff = roundedScore - state.expectation;
+            const msgCard = document.getElementById('analysis-card');
+            
+            if (diff > 0) {
+                msgCard.innerHTML = `<p class="text-emerald-700 font-bold text-xl">عفية عليك! درجتك أعلى من توقعك بـ <span class="font-black bg-emerald-100 px-2 rounded-lg border border-emerald-200 mx-1">${diff.toFixed(1)}</span></p>`;
+                msgCard.className = "bg-emerald-50 p-8 rounded-[2rem] shadow-sm border border-emerald-100 text-center transform scale-105 transition-transform";
+            } else if (diff < 0) {
+                msgCard.innerHTML = `<p class="text-rose-700 font-bold text-xl">للأسف، درجتك أقل من توقعك بـ <span class="font-black bg-rose-100 px-2 rounded-lg border border-rose-200 mx-1">${Math.abs(diff).toFixed(1)}</span></p>`;
+                msgCard.className = "bg-rose-50 p-8 rounded-[2rem] shadow-sm border border-rose-100 text-center";
+            } else {
+                msgCard.innerHTML = `<p class="text-slate-700 font-bold text-xl">بالضبط! توقعك كان بمحله (100% دقيق)</p>`;
+                msgCard.className = "bg-slate-50 p-8 rounded-[2rem] shadow-sm border border-slate-200 text-center";
+            }
+
+            // Results List
+            const list = document.getElementById('results-list');
+            list.innerHTML = '';
+            
+            const fragment = document.createDocumentFragment();
+
+            questions.forEach((q, idx) => {
+                const userChoice = state.answers[q.id];
+                const isCorrect = userChoice === q.correctIndex;
+                const borderClass = isCorrect ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/50';
+                
+                const item = document.createElement('div');
+                item.className = `p-5 rounded-3xl border ${borderClass} english-text`;
+                
+                const userAnsText = userChoice !== undefined ? q.options[userChoice] : "Skipped";
+                const correctAnsText = q.options[q.correctIndex];
+
+                item.innerHTML = `
+                    <div class="flex gap-4">
+                        <div class="mt-0.5 shrink-0">
+                            ${isCorrect 
+                                ? '<div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center border border-emerald-200 shadow-sm"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>'
+                                : '<div class="w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center border border-rose-200 shadow-sm"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>'
+                            }
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-base font-bold text-slate-800 mb-3 leading-snug"><span class="text-slate-400 text-xs mr-2">#${idx+1}</span>${q.question}</p>
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2 text-sm ${isCorrect ? 'text-emerald-700' : 'text-rose-700'} bg-white/60 p-2.5 rounded-xl border border-transparent">
+                                    <span class="text-[10px] font-black uppercase tracking-wider opacity-60">You:</span>
+                                    <span class="font-bold">${userAnsText}</span>
+                                </div>
+                                ${!isCorrect ? `
+                                <div class="flex items-center gap-2 text-sm text-slate-600 bg-slate-100 p-2.5 rounded-xl">
+                                    <span class="text-[10px] font-black uppercase tracking-wider opacity-60">Correct:</span>
+                                    <span class="font-bold">${correctAnsText}</span>
+                                </div>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                fragment.appendChild(item);
+            });
+            list.appendChild(fragment);
+        }
+
+        function restartExam() {
+            state.answers = {};
+            state.readCount = 9;
+            state.expectation = 0;
+            
+            // Reset Inputs
+            document.getElementById('expectation-input').value = '';
+            document.querySelectorAll('.lecture-checkbox').forEach(cb => cb.checked = false);
+            updateReadCount(); // Reset display to 9
+            
+            showPage('page-1');
+        }
+
+    </script>
+</body>
+</html>
